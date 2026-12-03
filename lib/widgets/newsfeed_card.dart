@@ -17,6 +17,7 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    required this.isLiked,
     this.imageAsset,
     required this.onLike,
   });
@@ -26,6 +27,7 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final bool isLiked;
   final String? imageAsset;
   final VoidCallback onLike;
 
@@ -83,7 +85,6 @@ class NewsFeedCard extends StatelessWidget {
                 child: Image.asset(
                   imageAsset!,
                   width: double.infinity,
-                  height: 200.h,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
@@ -127,8 +128,9 @@ class NewsFeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
-                  icon: Icons.thumb_up_outlined,
+                  icon: isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
                   label: 'Like',
+                  color: isLiked ? AppColors.facebookBlue : AppColors.grey,
                   onTap: onLike,
                 ),
                 _ActionButton(
@@ -159,11 +161,13 @@ class _ActionButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.color = AppColors.grey,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -171,9 +175,9 @@ class _ActionButton extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(icon, color: AppColors.grey, size: 20),
+          Icon(icon, color: color, size: 20),
           SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
+          CustomText(text: label, color: color),
         ],
       ),
     );

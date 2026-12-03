@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
-
-// The main screen: a "facebook" app bar and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,9 +14,17 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
+  static const String appName = 'Face2Face';
+
+  // Enhancement 2: ang title ng AppBar ay nagbabago ayon sa tab.
+  static const List<String> _titles = [
+    appName,
+    'Notifications',
+  ];
+
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -31,8 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         title: Text(
-          'facebook',
+          _titles[_selectedIndex],
           style: TextStyle(
             color: AppColors.facebookBlue,
             fontSize: 28.sp,
@@ -42,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(

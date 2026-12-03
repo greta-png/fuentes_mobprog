@@ -4,10 +4,6 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
-// App entry.
-// TODO: In pubspec.yaml, replace 'surname' with your own surname
-// (name: surname_mobprog). The folder name is surname_mobprog.
-
 void main() {
   runApp(const MyApp());
 }
@@ -17,23 +13,41 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Kunin ang laki ng window para malaman kung laptop o phone.
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final windowSize = view.physicalSize / view.devicePixelRatio;
+    final isWide = windowSize.width > 700;
+
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      // Laptop: design size = laki ng window, kaya hindi nagiging higante.
+      // Phone: 360 x 690 pa rin.
+      designSize: isWide ? windowSize : const Size(360, 690),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Face2Face',
           theme: ThemeData(
-            primaryColor: const Color.fromARGB(186, 235, 168, 230),
+            primaryColor: AppColors.facebookBlue,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.white,
               elevation: 1,
             ),
           ),
+          // Nasa gitna ang app at may maximum na lapad na 600.
+          builder: (context, child) {
+            return Container(
+              color: AppColors.background,
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: child ?? const SizedBox.shrink(),
+              ),
+            );
+          },
           initialRoute: '/home',
           routes: {
             '/home': (context) => const HomeScreen(),
